@@ -22,6 +22,7 @@ if 'sourceDelta' in m:
 else:payload=b''.join(safe(n).read_bytes() for n in m['parts'])
 assert len(payload)==m['size'] and digest(payload)==m['sha256']
 safe(m['target']).write_bytes(payload)
+safe('Daftar-latest.apk').write_bytes(payload)
 code=m.get('versionCode',9);version=m.get('versionName','1.0.8')
 manifest=dict(package='eg.daftar.marks',versionCode=code,versionName=version,size=len(payload),sha256=digest(payload),patches=[])
 for name,expected in m['bases'].items():
