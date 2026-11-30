@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/assemble-release.yml'
+      - 'release-assembly.json'
 permissions:
   contents: write
 jobs:
