@@ -1,0 +1,22 @@
+name: Assemble verified Daftar release
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/assemble-release.yml'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify public artifacts
+        run: python3 assemble_release.py
+      - name: Commit artifacts without changing the active feed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Daftar-1.0.8.apk delta-*-to-9.gz release-candidate-1.0.8.json
+          git diff --cached --quiet || git commit -m 'Assemble verified 1.0.8 APK and delta candidates'
+          git push
